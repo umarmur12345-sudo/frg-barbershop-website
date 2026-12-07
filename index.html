@@ -260,47 +260,37 @@
     .fi-d6 { transition-delay: .6s; }
     .fi-d7 { transition-delay: .7s; }
 
-    /* === SERVICES === */
+    /* === SERVICES (compact strip) === */
     #services {
-      padding: 120px 0; background: var(--bg);
+      padding: 44px 0; background: var(--bg);
       border-top: 1px solid rgba(201,168,76,.12);
+      border-bottom: 1px solid rgba(201,168,76,.12);
     }
-    .services-top {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 40px; align-items: end; margin-bottom: 64px;
-    }
+    .services-top { text-align: center; margin-bottom: 22px; }
+    .services-top .section-label { margin-bottom: 0; }
     .services-grid {
-      display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+      display: grid; grid-template-columns: repeat(8,1fr); gap: 8px;
     }
     .svc-card {
-      background: var(--bg2); padding: 40px 28px;
-      position: relative; overflow: hidden;
-      transition: background var(--ease), transform var(--ease);
-      cursor: default;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 18px 8px; text-align: center;
+      border: 1px solid transparent; transition: border-color var(--ease), background var(--ease);
     }
-    .svc-card::after {
-      content: ''; position: absolute;
-      bottom: 0; left: 0; width: 100%; height: 2px;
-      background: var(--gold);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform .4s ease;
-    }
-    .svc-card:hover { background: var(--bg3); transform: translateY(-4px); }
-    .svc-card:hover::after { transform: scaleX(1); }
-    .svc-icon {
-      width: 40px; height: 40px; margin-bottom: 22px; color: var(--gold);
-    }
+    .svc-card:hover { border-color: var(--border); background: var(--bg2); }
+    .svc-icon { width: 30px; height: 30px; color: var(--gold); }
     .svc-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .svc-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem; font-weight: 600;
-      color: var(--cream); margin-bottom: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .74rem; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; line-height: 1.35; color: var(--cream);
     }
-    .svc-desc { font-size: .88rem; color: var(--muted); line-height: 1.72; }
-    @media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 1000px) { .services-grid { grid-template-columns: repeat(4,1fr); } }
     @media (max-width: 640px) {
-      .services-top { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
+      #services { padding: 32px 0 !important; }
+      .services-grid { gap: 4px; }
+      .svc-card { padding: 12px 4px; gap: 7px; }
+      .svc-icon { width: 24px; height: 24px; }
+      .svc-name { font-size: .6rem; letter-spacing: .03em; }
     }
 
     /* === PRICING === */
@@ -696,7 +686,7 @@
       .hero-stat-num { font-size: 2rem; }
 
       /* Tighter section rhythm */
-      #services, #pricing, #locations, #team, #testimonials, #gallery { padding: 80px 0; }
+      #pricing, #locations, #team, #testimonials, #gallery { padding: 80px 0; }
       #contact { padding: 100px 0; }
       .container { padding: 0 22px; }
 
@@ -927,73 +917,55 @@
   <!-- SERVICES -->
   <section id="services">
     <div class="container">
-      <div class="services-top">
-        <div class="fi">
-          <span class="section-label">What We Do</span>
-          <h2 class="section-title">The Full<br>Experience</h2>
-          <div class="divider"></div>
-        </div>
-        <p class="section-sub fi fi-d1">
-          From precision skin fades to classic razor shaves — every visit is a ritual.
-          Men, women, and kids — full cuts, color, brows, and beauty work all under one roof.
-        </p>
-      </div>
+      <div class="services-top fi"><span class="section-label">What We Do</span></div>
       <div class="services-grid">
         <div class="svc-card fi">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
           </div>
-          <h3 class="svc-name">Precision Haircuts</h3>
-          <p class="svc-desc">Expert cuts tailored to your face shape, hair texture, and style. Classic to contemporary — every time.</p>
+          <h3 class="svc-name">Haircuts</h3>
         </div>
         <div class="svc-card fi fi-d1">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="8" width="10" height="14" rx="3"/><path d="M7 8V3h10v5M10 3v2.5M12 3v2.5M14 3v2.5M10 13h4"/></svg>
           </div>
-          <h3 class="svc-name">Skin Fades &amp; Tape-Ups</h3>
-          <p class="svc-desc">Zero-to-skin precision fading with razor-sharp lines. Our signature — what FRG is known for across Brooklyn.</p>
+          <h3 class="svc-name">Skin Fades</h3>
         </div>
         <div class="svc-card fi fi-d2">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l7.5-7.5"/><path d="M9 12 18.6 3.4a1.8 1.8 0 0 1 2.5 2.5L12.5 15.5z"/></svg>
           </div>
           <h3 class="svc-name">Razor Shaves</h3>
-          <p class="svc-desc">Hot towel, straight-razor treatment for the smoothest shave of your life. Old-school craftsmanship, timeless results.</p>
         </div>
         <div class="svc-card fi fi-d3">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v5c0 5 3 10 7 10s7-5 7-10V6"/><path d="M8 13.5c1.3-1 2.7-1 4 0 1.3-1 2.7-1 4 0"/><path d="M10.5 17h3"/><path d="M5 6c1.5 1 3 1.5 3 4M19 6c-1.5 1-3 1.5-3 4"/></svg>
           </div>
-          <h3 class="svc-name">Beard Trims &amp; Shaping</h3>
-          <p class="svc-desc">Sculpted beard work with scissors, clippers, and straight razor. Clean edges, full shape, and a crisp finish.</p>
+          <h3 class="svc-name">Beard Trims</h3>
         </div>
         <div class="svc-card fi">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg>
           </div>
-          <h3 class="svc-name">Color &amp; Highlights</h3>
-          <p class="svc-desc">From men's highlights to balayage, root color, and full transformations. Professional-grade color that lasts.</p>
+          <h3 class="svc-name">Color</h3>
         </div>
         <div class="svc-card fi fi-d1">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="5"/><circle cx="9" cy="8" r="1.5"/><path d="M14 6h7v4h-7M8 13l-1.5 8h4L12 12.5"/></svg>
           </div>
-          <h3 class="svc-name">Women's Cuts &amp; Styling</h3>
-          <p class="svc-desc">Cuts, wash &amp; blow dry, braids, and styling for any occasion — done in our on-site salon.</p>
+          <h3 class="svc-name">Women's Hair</h3>
         </div>
         <div class="svc-card fi fi-d2">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="13" r="2.5"/><path d="M12 3v2M5.5 4.5l1.2 1.7M18.5 4.5l-1.2 1.7"/></svg>
           </div>
-          <h3 class="svc-name">Brows, Lashes &amp; Makeup</h3>
-          <p class="svc-desc">Brow shaping with blade or wax, lash services, and professional makeup for every occasion.</p>
+          <h3 class="svc-name">Brows &amp; Lashes</h3>
         </div>
         <div class="svc-card fi fi-d3">
           <div class="svc-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21"/></svg>
           </div>
-          <h3 class="svc-name">Kids Cuts &amp; Line-Ups</h3>
-          <p class="svc-desc">Patient, experienced barbers who make every kid feel at ease. Great cuts for every age, every hair type.</p>
+          <h3 class="svc-name">Kids Cuts</h3>
         </div>
       </div>
     </div>
