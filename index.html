@@ -411,6 +411,30 @@
     .team-bio { font-size: .875rem; color: var(--muted); line-height: 1.75; }
     @media (max-width: 768px) { .team-grid { grid-template-columns: 1fr; } }
 
+    /* === STYLISTS === */
+    .stylists-head { text-align: center; margin: 96px 0 48px; }
+    .stylists-head .divider { margin: 18px auto 0; }
+    .stylist-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 420px));
+      gap: 24px; justify-content: center;
+    }
+    .stylist-card { background: var(--bg3); overflow: hidden; transition: transform var(--ease); }
+    .stylist-card:hover { transform: translateY(-6px); }
+    .stylist-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
+    .stylist-photo img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%; transition: opacity .5s ease;
+    }
+    .stylist-photo img.alt { opacity: 0; }
+    .stylist-card:hover .stylist-photo img.alt { opacity: 1; }
+    .stylist-info { padding: 28px 30px 34px; text-align: center; border-top: 2px solid var(--gold); }
+    .stylist-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+    .stylist-tags span {
+      font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(201,168,76,.4); padding: 5px 10px;
+    }
+    @media (max-width: 768px) { .stylist-grid { grid-template-columns: 1fr; } }
+
     /* === TESTIMONIALS === */
     #testimonials {
       padding: 120px 0; background: var(--bg);
@@ -914,6 +938,36 @@
           <h3 class="team-name">Jorge López</h3>
           <div class="team-role">Co-Founder</div>
           <p class="team-bio">Jorge's hands are behind some of Brooklyn's cleanest fades. His technical mastery and passion for the craft elevate the entire FRG team's standard of work.</p>
+        </div>
+      </div>
+
+      <div class="stylists-head fi">
+        <span class="section-label">Our Stylists</span>
+        <h2 class="section-title">Meet the Team</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="stylist-grid">
+        <div class="stylist-card fi">
+          <div class="stylist-photo">
+            <img src="stylist-1.webp" alt="FRG stylist seated in the barber chair" loading="lazy">
+            <img class="alt" src="stylist-1-alt.webp" alt="" aria-hidden="true" loading="lazy">
+          </div>
+          <div class="stylist-info">
+            <h3 class="team-name">Stylist</h3>
+            <div class="team-role">Hair Stylist</div>
+            <p class="team-bio">A familiar face at FRG, delivering polished cuts and styles for every client who sits in her chair.</p>
+          </div>
+        </div>
+        <div class="stylist-card fi fi-d1">
+          <div class="stylist-photo">
+            <img src="stylist-2.webp" alt="FRG barber and stylist with 8 years of experience" loading="lazy">
+          </div>
+          <div class="stylist-info">
+            <h3 class="team-name">Barber &amp; Stylist</h3>
+            <div class="team-role">8 Years Experience &middot; New to FRG</div>
+            <p class="team-bio">An expert in skin fades and men's haircuts who is just as skilled with women's cuts, perms and keratin treatments &mdash; eight years behind the chair.</p>
+            <div class="stylist-tags"><span>Skin Fades</span><span>Men's Cuts</span><span>Women's Cuts</span><span>Perms</span><span>Keratin</span></div>
+          </div>
         </div>
       </div>
     </div>
